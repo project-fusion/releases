@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "",
+  "git": {
+    "deploymentEnabled": {
+      "channels": false
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/v1/:product/:channel/:file",
+      "destination": "https://raw.githubusercontent.com/project-fusion/releases/channels/:product/:channel/:file"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/v1/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=60" },
+        { "key": "Content-Type", "value": "application/json" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ]
+}
